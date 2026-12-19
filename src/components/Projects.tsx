@@ -1,69 +1,90 @@
 import React, { useState } from 'react';
 
 interface ProjectData {
-  n: string;
   title: string;
   desc: string;
   stack: string[];
   year: string;
   repo?: string;
+  where?: string;
 }
+
+const GH = 'https://github.com/noface-0';
 
 const PROJECTS: ProjectData[] = [
   {
-    n: '01',
     title: 'Simple Neural Architecture Search',
-    desc: 'Framework for automated neural network design — searches the architecture space to find performant topologies without hand-tuning.',
+    desc: 'Framework for automated neural network design — ENAS and a hybrid PNAS+ENAS search over a modular space of eight network families, with a Streamlit interface for visualizing results.',
     stack: ['Python', 'TensorFlow', 'PyTorch', 'Streamlit'],
     year: '2024',
-    repo: 'https://github.com/noface-0/S-NAS',
+    repo: GH + '/S-NAS',
   },
   {
-    n: '02',
     title: 'Deep RL Stock Trading',
-    desc: 'Ensemble trading system combining PPO/SAC agents, genetic algorithm portfolio selection, and FNN price prediction — achieved +89% ROI in backtests.',
+    desc: 'Ensemble trading system combining genetic algorithm portfolio selection, an FNN price predictor, and SAC/PPO agents, trained on a multi-year 10,120-ticker dataset — in paper-trading backtests PPO returned +52% and SAC +89%.',
     stack: ['Python', 'PyTorch', 'QuantConnect', 'Pandas'],
     year: '2024',
     repo: '/AAI590Capstone.pdf',
+    where: 'the capstone paper',
   },
   {
-    n: '03',
     title: 'Temporal Hierarchical Clustering',
     desc: 'Financial-instrument relationship analysis over time — clusters tickers by behavior and tracks how groupings evolve through market regimes.',
     stack: ['Python', 'Scikit-learn', 'Pandas', 'Matplotlib'],
     year: '2023',
-    repo: 'https://github.com/noface-0/temporal-hierarchical-clustering',
+    repo: GH + '/temporal-hierarchical-clustering',
   },
   {
-    n: '04',
     title: 'Geoestimation',
-    desc: 'Satellite-imagery building-footprint extraction — semantic segmentation pipeline that turns orthophotos into clean polygon outputs.',
+    desc: 'Satellite-imagery building-footprint extraction — an EfficientNetB7 UNet reaching 89% IoU, with per-building area and perimeter in real-world units.',
     stack: ['Python', 'TensorFlow', 'EfficientNet', 'UNet'],
     year: '2022',
-    repo: 'https://github.com/noface-0/geoestimation',
+    repo: GH + '/geoestimation',
   },
   {
-    n: '05',
+    title: 'Private AWS Research Cluster',
+    desc: 'An AWS Batch ML research cluster designed for scale-to-zero GPU compute — pay for accelerators only while a job is running.',
+    stack: ['AWS Batch', 'Python', 'IaC'],
+    year: '',
+    repo: GH,
+  },
+  {
+    title: 'Rust Chat + Pub/Sub Broker',
+    desc: 'A chat application built on a custom publish/subscribe broker, plus a terminal chatbot — systems programming in Rust from the socket up.',
+    stack: ['Rust', 'Networking', 'TUI'],
+    year: '',
+    repo: GH,
+  },
+  {
+    title: 'Hardened Ubuntu Boot Chain',
+    desc: 'A locked-down Linux workstation: Secure Boot with self-enrolled MOK, signed unified kernel images, and TPM2-sealed LUKS disk encryption.',
+    stack: ['Linux', 'Secure Boot', 'TPM2', 'LUKS'],
+    year: '',
+  },
+  {
     title: 'javonkitson.com',
     desc: "The site you're currently looking at.",
     stack: ['TypeScript', 'React', 'Next.js', 'CSS'],
     year: '2026',
-    repo: 'https://github.com/noface-0/javonkitson.com',
+    repo: GH + '/javonkitson.com',
   },
 ];
 
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
 interface ProjectProps {
   p: ProjectData;
+  n: string;
   open: boolean;
   onToggle: () => void;
 }
 
-function Project({ p, open, onToggle }: ProjectProps) {
+function Project({ p, n, open, onToggle }: ProjectProps) {
   return (
     <>
       <div className="project" onClick={onToggle}>
         <span className="glyph"></span>
-        <span className="idx">{p.n}</span>
+        <span className="idx">{n}</span>
         <div className="title-cell">
           <h3 className="title">{p.title}</h3>
           <span className="desc">{p.desc}</span>
@@ -73,7 +94,7 @@ function Project({ p, open, onToggle }: ProjectProps) {
             <span key={s}>{s}</span>
           ))}
         </div>
-        <span className="year">{p.year}</span>
+        <span className="year">{p.year || '—'}</span>
         <span className="arrow">{open ? '—' : '→'}</span>
       </div>
       <div className={'project-detail ' + (open ? 'open' : '')}>
@@ -83,10 +104,10 @@ function Project({ p, open, onToggle }: ProjectProps) {
             <span className="muted">›</span> readme:{' '}
             {p.repo ? (
               <a href={p.repo} target="_blank" rel="noopener noreferrer" className="readme-link">
-                a more thorough writeup lives on github
+                a more thorough writeup lives on {p.where || 'github'}
               </a>
             ) : (
-              'a more thorough writeup lives on github'
+              'writeup coming soon'
             )}
             . <br/>
             <span className="muted"> tap any other row to switch/collapse.</span>
@@ -100,7 +121,7 @@ function Project({ p, open, onToggle }: ProjectProps) {
           >
             year
           </div>
-          <div style={{ marginBottom: 14 }}>{p.year}</div>
+          <div style={{ marginBottom: 14 }}>{p.year || '—'}</div>
           <div
             className="muted"
             style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 6 }}
@@ -125,7 +146,7 @@ export default function Projects() {
             <strong>§ 03</strong> selected work
           </div>
           <h2 className="section-title">
-            Things I&apos;ve built — <span className="dim">six recent.</span>
+            Things I&apos;ve built — <span className="dim">{COUNT_WORDS[PROJECTS.length] || PROJECTS.length} recent.</span>
           </h2>
         </header>
 
@@ -138,7 +159,7 @@ export default function Projects() {
         </div>
 
         {PROJECTS.map((p, i) => (
-          <Project key={p.n} p={p} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? null : i)} />
+          <Project key={p.title} p={p} n={String(i + 1).padStart(2, '0')} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? null : i)} />
         ))}
       </div>
     </section>

@@ -5,9 +5,9 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <link rel="icon" href="/favicon.ico" />
-        <meta name="description" content="Javon Kitson — Research Engineer. AI/ML HPC cluster engineer joining NVIDIA in May 2026." />
+        <meta name="description" content="Javon Kitson — AI/ML HPC cluster engineer at NVIDIA. GPU superclusters, Slurm scheduling, and applied ML research." />
         <meta property="og:title" content="Javon Kitson" />
-        <meta property="og:description" content="Research Engineer specializing in ML and AI infrastructure" />
+        <meta property="og:description" content="AI/ML HPC cluster engineer at NVIDIA — GPU superclusters, scheduling, and applied research" />
         <meta property="og:type" content="website" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
