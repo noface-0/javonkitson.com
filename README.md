@@ -8,7 +8,7 @@ Portfolio website built with Next.js and TypeScript, with a terminal-inspired de
 
 ## Stack
 
-- **Framework:** Next.js 14
+- **Framework:** Next.js 16 (static export)
 - **Language:** TypeScript
 - **Styling:** Custom CSS with CSS Variables
 - **Fonts:** JetBrains Mono, Instrument Serif
@@ -17,7 +17,7 @@ Portfolio website built with Next.js and TypeScript, with a terminal-inspired de
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20.9+ and npm
 - Git
 
 ### Installation
@@ -39,11 +39,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ### Build for Production
 
 ```bash
-# Create optimized production build
+# Create the static export in out/
 npm run build
 
-# Start production server
-npm start
+# Preview it locally
+npx serve out
+
+# Or build the nginx image used by CI
+docker build -t javonkitson.com . && docker run -p 8080:80 javonkitson.com
 ```
 
 ## Project Structure
@@ -74,6 +77,7 @@ javonkitson.com/
 │   │   └── index.tsx
 │   └── styles/
 │       └── globals.css
+├── Dockerfile
 ├── next.config.js
 ├── tsconfig.json
 └── package.json
