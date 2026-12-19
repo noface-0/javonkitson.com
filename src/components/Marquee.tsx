@@ -2,10 +2,12 @@ import React from 'react';
 
 const ITEMS = [
   'now — ai/ml hpc cluster engineer @ nvidia',
-  'researching — diffusion models for topology optimization',
-  'studying — financial engineering & international relations',
-  'building — deep rl trading systems',
-  'optimizing — distributed training pipelines at scale',
+  'operating — slurm gpu superclusters',
+  'tuning — fairshare, capacity & gpu fault detection',
+  'researching — real-time control & robotics',
+  'studying — mathematics & financial engineering',
+  'building — systematic trading systems',
+  'writing — rust, for the systems side',
   'growing — vegetables & oyster mushrooms',
   'listening — snarky puppy, on repeat',
 ];
