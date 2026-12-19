@@ -52,7 +52,7 @@ npm start
 javonkitson.com/
 ├── public/
 │   ├── favicon.ico
-│   ├── JavonKResumev4.pdf
+│   ├── JavonKResumev4.pdf   # same file as v5, kept so old links resolve
 │   ├── JavonKResumev5.pdf
 │   ├── AAI590Capstone.pdf
 │   └── robots.txt

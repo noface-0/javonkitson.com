@@ -17,10 +17,10 @@ const EXPERIENCE: ExperienceItem[] = [
     role: 'AI/ML HPC Cluster Engineer · Massive AI Research Supercluster (MARS)',
     loc: 'Redmond, WA',
     bullets: [
-      'Operate and support large-scale SLURM GPU superclusters used for AI training and research, serving as a secondary point-in-charge for two clusters.',
+      "Operate and support large-scale SLURM GPU superclusters used for AI training and research, as part of the team's on-call rotation.",
       'Manage scheduling, capacity, and fairshare so GPU time is allocated predictably across research teams competing for the same hardware.',
       'Work on GPU fault detection and node health, so failing hardware is identified and drained before it disrupts training jobs.',
-      'Designed and lead a consolidation of cluster access lists, simplifying how users are granted and audited for access across clusters.',
+      'Designed and lead a cross-cluster consolidation project that simplifies user onboarding and access auditing.',
     ],
   },
   {

@@ -56,12 +56,6 @@ const PROJECTS: ProjectData[] = [
     repo: GH,
   },
   {
-    title: 'Hardened Ubuntu Boot Chain',
-    desc: 'A locked-down Linux workstation: Secure Boot with self-enrolled MOK, signed unified kernel images, and TPM2-sealed LUKS disk encryption.',
-    stack: ['Linux', 'Secure Boot', 'TPM2', 'LUKS'],
-    year: '',
-  },
-  {
     title: 'javonkitson.com',
     desc: "The site you're currently looking at.",
     stack: ['TypeScript', 'React', 'Next.js', 'CSS'],
