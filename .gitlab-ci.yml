@@ -9,34 +9,23 @@ variables:
   DOCKER_TLS_CERTDIR: ''
 
 stages:
-  - Lint
-  - Test
+  - Check
   - Build
   - Deploy
 
-# Lint the webpage
-Lint:
-  image: node:14.18.1
-  stage: Lint
-  script:
-    - cd ./src
-    - yarn install --frozen-lockfile
-    - yarn lint
-
-# Run the Test cases for the webpage 
-Test:
-  image: node:14.18.1
-  stage: Test
+# Type-check and build the static site (Next 16 needs Node 20.9+)
+Check:
+  image: node:22
+  stage: Check
   cache:
+    key:
+      files:
+        - package-lock.json
     paths:
-      - src/node_modules/
+      - .npm/
   script:
-    - cd ./src
-    - yarn install --frozen-lockfile
-    - yarn test --silent
-  needs:
-    - job: Lint
-      optional: false
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
 
 Build:
   stage: Build
@@ -47,7 +36,7 @@ Build:
     - docker build -t registry.gitlab.com/p4428/javonkitson.com .
     - docker push registry.gitlab.com/p4428/javonkitson.com
   needs:
-    - job: Test
+    - job: Check
       optional: false
   tags:
     - website
