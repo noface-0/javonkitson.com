@@ -24,11 +24,11 @@ export default function Contact() {
                 </span>
                 <span className="arrow">↗</span>
               </a>
-              <a href="/JavonKResumev4.pdf" target="_blank" rel="noreferrer">
+              <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
                 <span>
                   <span className="k">resume</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>JavonKResumev4.pdf</span>
+                  <span style={{ fontSize: 18 }}>JavonKResumev5.pdf</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
@@ -44,7 +44,7 @@ export default function Contact() {
                 <span>
                   <span className="k">network</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>linkedin / javonkitson</span>
+                  <span style={{ fontSize: 18 }}>linkedin / javon-k</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
