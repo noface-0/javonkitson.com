@@ -42,20 +42,6 @@ const PROJECTS: ProjectData[] = [
     repo: GH + '/geoestimation',
   },
   {
-    title: 'Private AWS Research Cluster',
-    desc: 'An AWS Batch ML research cluster designed for scale-to-zero GPU compute — pay for accelerators only while a job is running.',
-    stack: ['AWS Batch', 'Python', 'IaC'],
-    year: '',
-    repo: GH,
-  },
-  {
-    title: 'Rust Chat + Pub/Sub Broker',
-    desc: 'A chat application built on a custom publish/subscribe broker, plus a terminal chatbot — systems programming in Rust from the socket up.',
-    stack: ['Rust', 'Networking', 'TUI'],
-    year: '',
-    repo: GH,
-  },
-  {
     title: 'javonkitson.com',
     desc: "The site you're currently looking at.",
     stack: ['TypeScript', 'React', 'Next.js', 'CSS'],
