@@ -38,7 +38,7 @@ export default function HomePage() {
         hour12: true
       });
 
-      return `${pstTime} pst · ${estTime} est`;
+      return `${pstTime} pt · ${estTime} et`;
     };
     setTime(fmt());
     const id = setInterval(() => setTime(fmt()), 1000);
@@ -48,7 +48,7 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>Javon Kitson — Research Engineer</title>
+        <title>Javon Kitson — AI/ML HPC Cluster Engineer</title>
       </Head>
       <Topbar time={time} />
       <Hero />

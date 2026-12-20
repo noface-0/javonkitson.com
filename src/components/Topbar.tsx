@@ -14,16 +14,16 @@ export default function Topbar({ time }: TopbarProps) {
       <div className="left">
         <span>
           <span className="dot"></span>
-          &nbsp;&nbsp;nvidia · may 2026
+          &nbsp;&nbsp;nvidia · since may 2026
         </span>
-        <span className="muted">seattle, wa</span>
+        <span className="muted">seattle area, wa</span>
       </div>
       <div className="center">Javon Kitson</div>
       <div className="right">
         <a href="#about">about</a>
         <a href="#experience">experience</a>
         <a href="#work">work</a>
-        <a href="/JavonKResumev4.pdf" target="_blank" rel="noreferrer">
+        <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
           resume ↗
         </a>
         <button
