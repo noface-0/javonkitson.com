@@ -3,6 +3,7 @@ import React from 'react';
 interface ExperienceItem {
   when: string;
   current?: boolean;
+  brand?: 'nvidia';
   org: string;
   role: string;
   loc: string;
@@ -14,6 +15,7 @@ const EXPERIENCE: ExperienceItem[] = [
     when: 'May 2026 — Present',
     current: true,
     org: 'NVIDIA',
+    brand: 'nvidia',
     role: 'AI/ML HPC Cluster Engineer · Massive AI Research Supercluster (MARS)',
     loc: 'Redmond, WA',
     bullets: [
@@ -80,7 +82,7 @@ export default function Experience() {
               <div key={i} className={'exp-row' + (e.current ? ' current' : '')}>
                 <div className="exp-when">{e.current ? <span className="now">{e.when}</span> : e.when}</div>
                 <div className="exp-body">
-                  <h3>{e.org}</h3>
+                  <h3 className={e.brand ? 'brand-' + e.brand : undefined}>{e.org}</h3>
                   <div className="role">{e.role}</div>
                   <ul>
                     {e.bullets.map((b, j) => (
