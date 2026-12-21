@@ -45,9 +45,12 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     return () => mq.removeEventListener?.('change', apply);
   }, [autoTheme]);
 
-  // Mirror to body[data-theme]
+  // Mirror to body[data-theme], and to <html> so the browser knows which
+  // color scheme the page is drawing (see color-scheme in globals.css)
   useEffect(() => {
-    if (typeof document !== 'undefined') document.body.dataset.theme = theme;
+    if (typeof document === 'undefined') return;
+    document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {

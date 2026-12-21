@@ -8,10 +8,16 @@
   --rule: #3a2e3a1f;
   --accent: oklch(0.78 0.09 350);
   --accent-ink: #2a1f2a;
-  --grid: #3a2e3a0d;
+  --grid: #3a2e3a24;
   --paper-noise: 0.04;
   --shadow: 0 1px 0 #3a2e3a0a;
 }
+
+/* The page draws its own light and dark themes. Declaring the scheme stops
+   browsers with a forced dark mode (Chrome's auto dark theme, Samsung Internet)
+   from re-darkening the light theme into a muddy brown. */
+:root { color-scheme: only light; }
+html[data-theme="ink"] { color-scheme: dark; }
 
 /* Ink — true inverted Paper. Same warm hue, dark surface. */
 [data-theme="ink"] {
