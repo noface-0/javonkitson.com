@@ -59,11 +59,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: 'ss01', 'cv01', 'cv02';
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 96px 96px;
-  background-position: -1px -1px;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -667,3 +662,43 @@ a { color: inherit; text-decoration: none; }
   .marquee { font-size: 10px; padding: 10px 0; }
   .footer { padding: 18px 0 48px; font-size: 11px; }
 }
+
+/* ---------- parallax grid ---------- */
+/* 1. the grid lives on one fixed layer behind everything (see ParallaxGrid.tsx) */
+.grid-bg {
+  position: fixed; left: 0; right: 0; top: -96px;
+  height: calc(100vh + 192px); height: calc(100lvh + 192px);
+  z-index: -1; pointer-events: none; will-change: transform;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+}
+/* 2. hairlines inside sections become dashed, so they never read as a grid line sliding past */
+.exp-row, .project { border-bottom: 1px dashed var(--muted); }
+.exp-row:last-child { border-bottom: none; }
+.project-detail { border-bottom: none; }
+.project-detail.open { border-bottom: 1px dashed var(--muted); }
+.about-side li { border-bottom-color: var(--muted); }
+.footer { border-top: none; background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 8px) top center / calc(100% - 2 * var(--shell-pad)) 1px no-repeat; }
+/* ink grid a touch stronger than the 0d token above so the drift stays visible on the dark theme */
+[data-theme="ink"] { --grid: #f7f1ea14; }
+/* 3. between sections: a solid ink rule with a pink diamond at its centre */
+:root { --sec-pad: 72px; --shell-pad: 32px; }
+.section > .shell { position: relative; }
+.section:not(#about) > .shell::before {
+  content: "◆"; position: absolute; top: calc(-1 * var(--sec-pad));
+  left: var(--shell-pad); right: var(--shell-pad);
+  transform: translateY(-50%); text-align: center;
+  font-size: 11px; line-height: 1; color: var(--accent);
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / calc(50% - 20px) 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right center / calc(50% - 20px) 1px no-repeat;
+}
+.contact { border-top: none; padding-top: 24px; }
+@media (min-width: 1600px) { :root { --sec-pad: 96px; --shell-pad: 56px; } }
+@media (min-width: 1920px) { :root { --sec-pad: 112px; --shell-pad: 80px; } }
+@media (max-width: 1180px) { :root { --shell-pad: 24px; } }
+@media (max-width: 960px) { :root { --sec-pad: 48px; --shell-pad: 20px; } .contact { padding-top: 8px; } }
+@media (max-width: 480px) { :root { --sec-pad: 36px; --shell-pad: 16px; } }
