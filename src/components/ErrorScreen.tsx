@@ -4,10 +4,9 @@ import Topbar from './Topbar';
 import ParallaxGrid from './ParallaxGrid';
 import FlowField from './FlowField';
 import Footer from './Footer';
-import useClock from './useClock';
 
 interface ErrorScreenProps {
-  /** Big first line of the heading: '404', '500', 'Error'. */
+  /** Big first line of the heading: '404' or 'Error'. */
   code: string;
   /** Outlined second line of the heading. */
   headline: string;
@@ -24,7 +23,6 @@ interface ErrorScreenProps {
 const MAX_PATH = 64;
 
 export default function ErrorScreen({ code, headline, status, message, hint, retry }: ErrorScreenProps) {
-  const time = useClock();
   const [path, setPath] = useState('');
   const [here, setHere] = useState('/');
 
@@ -45,7 +43,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
         <meta name="robots" content="noindex" />
       </Head>
       <ParallaxGrid />
-      <Topbar time={time} />
+      <Topbar />
 
       <section className="hero shell error-hero">
         <div className="hero-left">

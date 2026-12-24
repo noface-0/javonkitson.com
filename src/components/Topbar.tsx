@@ -1,11 +1,18 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from './ThemeContext';
+import useClock from './useClock';
 
-interface TopbarProps {
-  time: string;
+// Its own component so the once-a-second tick re-renders this span only.
+function Clock() {
+  const time = useClock();
+  return (
+    <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
+      {time}
+    </span>
+  );
 }
 
-export default function Topbar({ time }: TopbarProps) {
+export default function Topbar() {
   const { theme, setTheme } = useContext(ThemeContext);
   const isInk = theme === 'ink';
 
@@ -55,9 +62,7 @@ export default function Topbar({ time }: TopbarProps) {
             )}
           </span>
         </button>
-        <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          {time}
-        </span>
+        <Clock />
       </div>
     </div>
   );

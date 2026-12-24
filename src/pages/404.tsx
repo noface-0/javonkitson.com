@@ -1,8 +1,8 @@
 import React from 'react';
 import ErrorScreen from '../components/ErrorScreen';
 
-// Exported as out/404.html. The host has to be told to serve it for unknown
-// paths: nginx.conf does that for the Docker image.
+// Exported as out/404.html. Amplify serves it for unknown paths through
+// spa_fallback in amplify.jsonc (with status 200; the page is noindex).
 export default function NotFound() {
   return (
     <ErrorScreen

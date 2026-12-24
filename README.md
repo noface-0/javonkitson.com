@@ -44,10 +44,13 @@ npm run build
 
 # Preview it locally
 npx serve out
-
-# Or build the nginx image used by CI
-docker build -t javonkitson.com . && docker run -p 8080:80 javonkitson.com
 ```
+
+## Deployment
+
+The site is hosted on AWS Amplify. Every push to `main` builds and deploys it,
+and every pull request gets a preview URL. `amplify.jsonc` holds the one
+setting kept in the repo: unknown paths are answered with the styled 404 page.
 
 ## Project Structure
 
@@ -63,21 +66,26 @@ javonkitson.com/
 │   ├── components/
 │   │   ├── About.tsx
 │   │   ├── Contact.tsx
+│   │   ├── ErrorScreen.tsx    # shared layout for the 404 and crash pages
 │   │   ├── Experience.tsx
 │   │   ├── FlowField.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Hero.tsx
 │   │   ├── Marquee.tsx
+│   │   ├── ParallaxGrid.tsx   # fixed grid layer behind the page
 │   │   ├── Projects.tsx
 │   │   ├── ThemeContext.tsx
-│   │   └── Topbar.tsx
+│   │   ├── Topbar.tsx
+│   │   └── useClock.ts
 │   ├── pages/
+│   │   ├── 404.tsx
 │   │   ├── _app.tsx
 │   │   ├── _document.tsx
+│   │   ├── _error.tsx
 │   │   └── index.tsx
 │   └── styles/
 │       └── globals.css
-├── Dockerfile
+├── amplify.jsonc
 ├── next.config.js
 ├── tsconfig.json
 └── package.json

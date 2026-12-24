@@ -62,7 +62,19 @@ interface ProjectProps {
 function Project({ p, n, open, onToggle }: ProjectProps) {
   return (
     <>
-      <div className="project" onClick={onToggle}>
+      <div
+        className="project"
+        role="button"
+        tabIndex={0}
+        aria-expanded={open}
+        onClick={onToggle}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onToggle();
+          }
+        }}
+      >
         <span className="glyph"></span>
         <span className="idx">{n}</span>
         <div className="title-cell">
@@ -119,7 +131,7 @@ export default function Projects() {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section className="section" id="projects" data-screen-label="03 Projects">
+    <section className="section" id="work" data-screen-label="03 Projects">
       <div className="shell">
         <header className="section-head">
           <div className="section-num">

@@ -33,20 +33,6 @@ html[data-theme="ink"] { color-scheme: dark; }
   --shadow: 0 1px 0 #ffffff0a;
 }
 
-/* Pastel — secondary, kept as a softer sibling. */
-[data-theme="pastel"] {
-  --bg: #fbf4ee;
-  --bg-2: #f3eae0;
-  --ink: #3a2e3a;
-  --ink-2: #6b5b6b;
-  --muted: #a89aa6;
-  --rule: #3a2e3a1a;
-  --accent: oklch(0.85 0.07 25);
-  --accent-ink: #2a1f2a;
-  --grid: #3a2e3a08;
-  --shadow: 0 1px 0 #3a2e3a0a;
-}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
@@ -76,40 +62,12 @@ a { color: inherit; text-decoration: none; }
 
 .serif { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-style: italic; }
 
-.rule { border-top: 1px solid var(--rule); }
-.rule-thick { border-top: 2px solid var(--ink); }
-.rule-dashed { border-top: 1px dashed var(--rule); }
-
 .muted { color: var(--muted); }
 .dim { color: var(--ink-2); }
 .accent { color: var(--accent); }
 
 .k { color: var(--muted); }                  /* key  */
 .v { color: var(--ink); }                    /* value */
-.prompt::before { content: "› "; color: var(--accent); }
-
-.tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 11px;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.tag::before {
-  content: ""; width: 5px; height: 5px; background: var(--accent); border-radius: 50%;
-}
-
-.kbd {
-  display: inline-block;
-  padding: 1px 6px;
-  border: 1px solid var(--rule);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  font-size: 11px;
-  background: var(--bg-2);
-}
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -531,11 +489,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   text-align: right; padding-top: 6px;
 }
-.exp-soon {
-  display: inline-block; padding: 1px 6px; border: 1px solid var(--accent);
-  color: var(--accent); border-radius: 3px; font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; margin-left: 8px;
-}
 
 @media (max-width: 960px) {
   .exp { grid-template-columns: 1fr; }
@@ -703,7 +656,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 960px) { :root { --sec-pad: 48px; --shell-pad: 20px; } .contact { padding-top: 8px; } }
 @media (max-width: 480px) { :root { --sec-pad: 36px; --shell-pad: 16px; } }
 
-/* ---------- error pages (404, 500, _error) ---------- */
+/* ---------- error pages (404, _error) ---------- */
 /* They reuse the hero, the flow field and the contact link grid. */
 .error-hero { min-height: min(640px, 70vh); }
 .error-path { overflow-wrap: anywhere; }
@@ -712,3 +665,6 @@ a { color: inherit; text-decoration: none; }
   .error-hero { min-height: 0; }
   .error-links { margin-bottom: 40px; }
 }
+
+/* keyboard focus for the clickable project rows */
+.project:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
