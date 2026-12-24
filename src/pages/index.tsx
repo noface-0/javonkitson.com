@@ -8,6 +8,7 @@ import Experience from '../components/Experience';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import ParallaxGrid from '../components/ParallaxGrid';
 
 // Hero contains FlowField (canvas-style ASCII renderer w/ ResizeObserver + RAF).
 // Client-only render keeps SSR clean.
@@ -50,6 +51,7 @@ export default function HomePage() {
       <Head>
         <title>Javon Kitson — AI/ML HPC Cluster Engineer</title>
       </Head>
+      <ParallaxGrid />
       <Topbar time={time} />
       <Hero />
       <Marquee />
