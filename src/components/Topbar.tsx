@@ -1,16 +1,21 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from './ThemeContext';
+import useClock from './useClock';
 
-interface TopbarProps {
-  time: string;
+// Its own component so the once-a-second tick re-renders this span only.
+function Clock() {
+  const time = useClock();
+  return (
+    <span className="muted clock">{time}</span>
+  );
 }
 
-export default function Topbar({ time }: TopbarProps) {
+export default function Topbar() {
   const { theme, setTheme } = useContext(ThemeContext);
   const isInk = theme === 'ink';
 
   return (
-    <div className="topbar">
+    <header className="topbar">
       <div className="left">
         <span>
           <span className="dot"></span>
@@ -20,12 +25,14 @@ export default function Topbar({ time }: TopbarProps) {
       </div>
       <div className="center">Javon Kitson</div>
       <div className="right">
-        <a href="#about">about</a>
-        <a href="#experience">experience</a>
-        <a href="#work">work</a>
-        <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
-          resume ↗
-        </a>
+        <nav aria-label="Sections">
+          <a href="/#about">about</a>
+          <a href="/#experience">experience</a>
+          <a href="/#work">work</a>
+          <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
+            resume ↗
+          </a>
+        </nav>
         <button
           type="button"
           className={'theme-toggle' + (isInk ? ' is-ink' : '')}
@@ -55,10 +62,8 @@ export default function Topbar({ time }: TopbarProps) {
             )}
           </span>
         </button>
-        <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          {time}
-        </span>
+        <Clock />
       </div>
-    </div>
+    </header>
   );
 }
