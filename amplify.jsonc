@@ -1,0 +1,12 @@
+{
+  // AWS Amplify app settings. Build settings (install, build, output
+  // directory) are left out on purpose: Amplify keeps the values stored on
+  // the app for anything not listed here.
+  "name": "javonkitson-com",
+
+  // Amplify has no custom 404 setting and ignores a built 404.html, so the
+  // styled page is served through the fallback instead. It answers any path
+  // that matches no file. Note it is sent with status 200, not 404; the page
+  // itself carries a noindex tag.
+  "spa_fallback": "/404.html"
+}
