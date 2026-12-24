@@ -26,10 +26,14 @@ const MAX_PATH = 64;
 export default function ErrorScreen({ code, headline, status, message, hint, retry }: ErrorScreenProps) {
   const time = useClock();
   const [path, setPath] = useState('');
+  const [here, setHere] = useState('/');
 
   // The address is only known in the browser; these pages are static HTML.
   useEffect(() => {
     setPath(window.location.pathname + window.location.search);
+    // Full URL, not the bare path: a path that starts with // would be read
+    // as another site's address if used as a link on its own.
+    setHere(window.location.href);
   }, []);
 
   const shownPath = path.length > MAX_PATH ? path.slice(0, MAX_PATH - 1) + '…' : path;
@@ -72,7 +76,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
       <div className="shell error-links">
         <div className="contact-links" style={{ textAlign: 'left' }}>
           {retry ? (
-            <a href={path || '/'}>
+            <a href={here}>
               <span>
                 <span className="k">retry</span>
                 <br />
