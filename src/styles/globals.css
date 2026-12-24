@@ -702,3 +702,13 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1180px) { :root { --shell-pad: 24px; } }
 @media (max-width: 960px) { :root { --sec-pad: 48px; --shell-pad: 20px; } .contact { padding-top: 8px; } }
 @media (max-width: 480px) { :root { --sec-pad: 36px; --shell-pad: 16px; } }
+
+/* ---------- error pages (404, 500, _error) ---------- */
+/* They reuse the hero, the flow field and the contact link grid. */
+.error-hero { min-height: min(640px, 70vh); }
+.error-path { overflow-wrap: anywhere; }
+.error-links { margin-top: 24px; margin-bottom: 72px; }
+@media (max-width: 960px) {
+  .error-hero { min-height: 0; }
+  .error-links { margin-bottom: 40px; }
+}

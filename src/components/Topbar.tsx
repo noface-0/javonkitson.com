@@ -20,9 +20,9 @@ export default function Topbar({ time }: TopbarProps) {
       </div>
       <div className="center">Javon Kitson</div>
       <div className="right">
-        <a href="#about">about</a>
-        <a href="#experience">experience</a>
-        <a href="#work">work</a>
+        <a href="/#about">about</a>
+        <a href="/#experience">experience</a>
+        <a href="/#work">work</a>
         <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
           resume ↗
         </a>
