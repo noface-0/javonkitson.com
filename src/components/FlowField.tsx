@@ -71,7 +71,7 @@ export default function FlowField() {
       const r = wrap.getBoundingClientRect();
       const probe = document.createElement('span');
       probe.style.cssText =
-        "position:absolute;visibility:hidden;font:11px 'JetBrains Mono',monospace;line-height:1;white-space:pre";
+        'position:absolute;visibility:hidden;white-space:pre'; // inherits the pre's font
       probe.textContent = 'M'.repeat(50);
       pre.appendChild(probe);
       const cw = probe.getBoundingClientRect().width / 50 || 6.6;
@@ -116,7 +116,7 @@ export default function FlowField() {
   }, []);
 
   return (
-    <div className="ascii" ref={wrapRef}>
+    <div className="ascii" ref={wrapRef} aria-hidden="true">
       <pre ref={preRef}></pre>
     </div>
   );

@@ -1,0 +1,12 @@
+# Weekly pull requests for dependency updates. Security-only updates are a
+# separate switch in the repository's settings (Code security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      next-and-react:
+        patterns: ["next", "react", "react-dom", "@types/react", "@types/react-dom"]

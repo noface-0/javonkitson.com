@@ -40,6 +40,10 @@ function writeStored(value: Theme) {
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>('light');
   const [autoTheme, setAutoTheme] = useState<boolean>(true);
+  // False until the first effect has read the visitor's theme. Until then the
+  // data-theme set by the inline script in _document.tsx is left alone, so
+  // the page never paints in the wrong theme.
+  const [ready, setReady] = useState<boolean>(false);
 
   // Initial: stored choice → OS preference → light
   useEffect(() => {
@@ -47,16 +51,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     if (stored && VALID.includes(stored as Theme)) {
       setThemeState(stored as Theme);
       setAutoTheme(false);
-      return;
-    }
-    if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+    } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
       setThemeState('ink');
     }
+    setReady(true);
   }, []);
 
   // Follow OS while on auto
   useEffect(() => {
-    if (!autoTheme || typeof window === 'undefined' || !window.matchMedia) return;
+    if (!autoTheme || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => setThemeState(mq.matches ? 'ink' : 'light');
     mq.addEventListener?.('change', apply);
@@ -66,10 +69,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   // Mirror to body[data-theme], and to <html> so the browser knows which
   // color scheme the page is drawing (see color-scheme in globals.css)
   useEffect(() => {
-    if (typeof document === 'undefined') return;
+    if (!ready) return;
     document.body.dataset.theme = theme;
     document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  }, [theme, ready]);
 
   const setTheme = useCallback((next: Theme) => {
     setAutoTheme(false);

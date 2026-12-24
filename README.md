@@ -58,6 +58,7 @@ setting kept in the repo: unknown paths are answered with the styled 404 page.
 javonkitson.com/
 ├── public/
 │   ├── favicon.ico
+│   ├── og.png               # link-preview image
 │   ├── JavonKResumev4.pdf   # same file as v5, kept so old links resolve
 │   ├── JavonKResumev5.pdf
 │   ├── AAI590Capstone.pdf
@@ -83,9 +84,12 @@ javonkitson.com/
 │   │   ├── _document.tsx
 │   │   ├── _error.tsx
 │   │   └── index.tsx
-│   └── styles/
-│       └── globals.css
+│   ├── styles/
+│   │   └── globals.css
+│   └── types/
+│       └── css.d.ts
 ├── amplify.jsonc
+├── LICENSE
 ├── next.config.js
 ├── tsconfig.json
 └── package.json
@@ -129,5 +133,12 @@ Theme colors are defined in `src/styles/globals.css` using CSS variables:
 - **Email:** javonkitson@gmail.com
 - **GitHub:** [@noface-0](https://github.com/noface-0)
 - **LinkedIn:** [javonkitson](https://www.linkedin.com/in/javon-k-1b4127160/)
+
+## License
+
+The source code is under the MIT License, so you can reuse and adapt it for
+your own site. The personal content is not licensed: the name, biography, work
+history, contact details, and the documents and preview image in `public/`.
+Replace those with your own. See [LICENSE](LICENSE) for the exact scope.
 
 ---

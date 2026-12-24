@@ -6,9 +6,7 @@ import useClock from './useClock';
 function Clock() {
   const time = useClock();
   return (
-    <span className="muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
-      {time}
-    </span>
+    <span className="muted clock">{time}</span>
   );
 }
 
@@ -17,7 +15,7 @@ export default function Topbar() {
   const isInk = theme === 'ink';
 
   return (
-    <div className="topbar">
+    <header className="topbar">
       <div className="left">
         <span>
           <span className="dot"></span>
@@ -27,12 +25,14 @@ export default function Topbar() {
       </div>
       <div className="center">Javon Kitson</div>
       <div className="right">
-        <a href="/#about">about</a>
-        <a href="/#experience">experience</a>
-        <a href="/#work">work</a>
-        <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
-          resume ↗
-        </a>
+        <nav aria-label="Sections">
+          <a href="/#about">about</a>
+          <a href="/#experience">experience</a>
+          <a href="/#work">work</a>
+          <a href="/JavonKResumev5.pdf" target="_blank" rel="noreferrer">
+            resume ↗
+          </a>
+        </nav>
         <button
           type="button"
           className={'theme-toggle' + (isInk ? ' is-ink' : '')}
@@ -64,6 +64,6 @@ export default function Topbar() {
         </button>
         <Clock />
       </div>
-    </div>
+    </header>
   );
 }

@@ -18,12 +18,14 @@ export default function HomePage() {
       </Head>
       <ParallaxGrid />
       <Topbar />
-      <Hero />
-      <Marquee />
-      <About />
-      <Experience />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Experience />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

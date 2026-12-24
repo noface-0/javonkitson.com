@@ -45,6 +45,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
       <ParallaxGrid />
       <Topbar />
 
+      <main>
       <section className="hero shell error-hero">
         <div className="hero-left">
           <div className="hero-meta">
@@ -78,7 +79,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
               <span>
                 <span className="k">retry</span>
                 <br />
-                <span style={{ fontSize: 18 }}>try this page again</span>
+                <span className="link-value">try this page again</span>
               </span>
               <span className="arrow">↻</span>
             </a>
@@ -87,7 +88,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
               <span>
                 <span className="k">about</span>
                 <br />
-                <span style={{ fontSize: 18 }}>who I am</span>
+                <span className="link-value">who I am</span>
               </span>
               <span className="arrow">↗</span>
             </a>
@@ -96,7 +97,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
             <span>
               <span className="k">home</span>
               <br />
-              <span style={{ fontSize: 18 }}>javonkitson.com</span>
+              <span className="link-value">javonkitson.com</span>
             </span>
             <span className="arrow">↗</span>
           </a>
@@ -104,7 +105,7 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
             <span>
               <span className="k">work</span>
               <br />
-              <span style={{ fontSize: 18 }}>things I&apos;ve built</span>
+              <span className="link-value">things I&apos;ve built</span>
             </span>
             <span className="arrow">↗</span>
           </a>
@@ -112,12 +113,14 @@ export default function ErrorScreen({ code, headline, status, message, hint, ret
             <span>
               <span className="k">email</span>
               <br />
-              <span style={{ fontSize: 18 }}>javonkitson@gmail.com</span>
+              <span className="link-value">javonkitson@gmail.com</span>
             </span>
             <span className="arrow">↗</span>
           </a>
         </div>
       </div>
+
+      </main>
 
       <Footer />
     </>

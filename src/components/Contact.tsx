@@ -20,7 +20,7 @@ export default function Contact() {
                 <span>
                   <span className="k">email</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>javonkitson@gmail.com</span>
+                  <span className="link-value">javonkitson@gmail.com</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
@@ -28,7 +28,7 @@ export default function Contact() {
                 <span>
                   <span className="k">resume</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>JavonKResumev5.pdf</span>
+                  <span className="link-value">JavonKResumev5.pdf</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
@@ -36,7 +36,7 @@ export default function Contact() {
                 <span>
                   <span className="k">code</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>github.com/noface-0</span>
+                  <span className="link-value">github.com/noface-0</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
@@ -44,7 +44,7 @@ export default function Contact() {
                 <span>
                   <span className="k">network</span>
                   <br />
-                  <span style={{ fontSize: 18 }}>linkedin / javon-k</span>
+                  <span className="link-value">linkedin / javon-k</span>
                 </span>
                 <span className="arrow">↗</span>
               </a>
